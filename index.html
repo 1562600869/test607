@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备忘录</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 备忘录</h1>
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索标题或内容...">
+                </div>
+                <button class="btn add-btn" id="addBtn">+ 新建备忘</button>
+            </div>
+        </header>
+
+        <div id="addForm" class="add-form hidden">
+            <div class="form-header">
+                <h3>新建备忘</h3>
+                <button class="close-btn" id="closeAddForm">×</button>
+            </div>
+            <div class="form-body">
+                <input type="text" id="newTitle" placeholder="标题" maxlength="100">
+                <textarea id="newContent" placeholder="内容..." rows="4"></textarea>
+                <div class="color-picker">
+                    <span>颜色：</span>
+                    <div class="color-options">
+                        <label class="color-option yellow selected">
+                            <input type="radio" name="color" value="#FFD700" checked>
+                            <span class="color-dot"></span>
+                        </label>
+                        <label class="color-option green">
+                            <input type="radio" name="color" value="#98FB98">
+                            <span class="color-dot"></span>
+                        </label>
+                        <label class="color-option blue">
+                            <input type="radio" name="color" value="#87CEEB">
+                            <span class="color-dot"></span>
+                        </label>
+                        <label class="color-option pink">
+                            <input type="radio" name="color" value="#FFB6C1">
+                            <span class="color-dot"></span>
+                        </label>
+                        <label class="color-option white">
+                            <input type="radio" name="color" value="#FFFFFF">
+                            <span class="color-dot"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn submit-btn" id="submitBtn">保存</button>
+            </div>
+        </div>
+
+        <div id="memosContainer" class="memos-grid">
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>确认删除</h3>
+            <p>确定要删除这条备忘吗？此操作无法撤销。</p>
+            <div class="modal-actions">
+                <button class="btn cancel-btn" id="cancelDelete">取消</button>
+                <button class="btn delete-btn" id="confirmDelete">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
